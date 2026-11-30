@@ -41,13 +41,6 @@ data "aws_iam_policy_document" "writeup_render" {
     actions   = ["s3:PutObject"]
     resources = ["${aws_s3_bucket.media.arn}/writeups/*"]
   }
-
-  # The media table and bucket are both encrypted with the app key.
-  statement {
-    sid       = "UseKey"
-    actions   = ["kms:Decrypt", "kms:Encrypt", "kms:GenerateDataKey"]
-    resources = [aws_kms_key.app.arn]
-  }
 }
 
 resource "aws_iam_role_policy" "writeup_render" {
