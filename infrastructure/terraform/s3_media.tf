@@ -1,6 +1,5 @@
 # Private ice videos. Browsers upload with a presigned POST and read with a
-# presigned GET, both signed by the Lambda role, so nothing here is public and
-# the role's KMS grant is what lets S3 encrypt and decrypt on their behalf.
+# presigned GET, both signed by the Lambda role, so nothing here is public.
 resource "aws_s3_bucket" "media" {
   # Account-suffixed because bucket names are global and this one has no domain.
   bucket = "${var.app_name}-media-${local.account_id}"
@@ -26,8 +25,7 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "media" {
   bucket = aws_s3_bucket.media.id
   rule {
     apply_server_side_encryption_by_default {
-      sse_algorithm     = "aws:kms"
-      kms_master_key_id = aws_kms_key.app.arn
+      sse_algorithm = "AES256"
     }
     bucket_key_enabled = true
   }

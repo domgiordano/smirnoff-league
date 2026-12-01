@@ -103,12 +103,6 @@ data "aws_iam_policy_document" "lambda_policy" {
       aws_sesv2_configuration_set.mail.arn,
     ]
   }
-
-  statement {
-    sid       = "UseKey"
-    actions   = ["kms:Decrypt", "kms:Encrypt", "kms:GenerateDataKey"]
-    resources = [aws_kms_key.app.arn]
-  }
 }
 
 resource "aws_iam_role_policy" "lambda_policy" {
